@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BNB 1</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap">
+<style>
+/* =====================================================================
+   BNB 1 | purple theme, chunky 3D buttons, snow, BNB logo
+   All functions (API, verify, ads, tasks, daily, referral, withdraw) kept.
+   ===================================================================== */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{--p1:#7b4dff;--p2:#5a2fe0;--p3:#3a1aa8;--pd:#2a1270;--lav:#e7e1ff;--ink:#2b1466;--mu:#7a6fa6;--yel:#ffc93c;--yel-d:#c98a00;--grn:#2fd46b;--grn-d:#16974a;--red:#ff4d6d;--red-d:#b81f3f;--bnb:#F3BA2F}
+html,body{min-height:100%;overflow-x:hidden}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--lav);min-height:100dvh;position:relative}
+p{color:var(--mu);font-size:13px;line-height:1.45;font-weight:700}
+b{color:var(--ink);font-weight:900}
+
+/* ---------- BNB logo ---------- */
+.bl{width:1em;height:1em;flex:none;fill:var(--bnb);vertical-align:-.12em;display:inline-block}
+.bnbcoin{display:inline-grid;place-items:center;flex:none;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#fff6c2 0%,#ffd84d 35%,#f0a92b 70%,#b86a00 100%);
+  border:2px solid #fff;box-shadow:inset 0 -3px 0 rgba(120,60,0,.35),0 3px 0 #8a5000,0 6px 10px rgba(40,10,120,.3)}
+.bnbcoin .bl{width:62%;height:62%;fill:#3b2a00}
+.bnbcoin.lg{width:64px;height:64px;border-width:4px}
+.bnbcoin.md{width:34px;height:34px}
+.bnbcoin.sm{width:22px;height:22px;border-width:1.5px}
+.bnbcoin.xl{width:110px;height:110px;border-width:6px}
+.bnbcoin.xs{width:26px;height:26px;border-width:1.5px}
+
+/* ---------- snow ---------- */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-10%;color:#fff;opacity:.85;text-shadow:0 0 6px rgba(255,255,255,.7);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(20px,110vh,0) rotate(360deg)}}
+
+/* ---------- top bar ---------- */
+.topbar{position:relative;z-index:3;background:linear-gradient(180deg,#8a5cff,#6a3cf2);padding:14px 14px 30px;color:#fff;border-radius:0 0 28px 28px;box-shadow:0 8px 0 #3a1aa8,0 16px 28px rgba(40,10,120,.35)}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.me{display:flex;align-items:center;gap:10px}
+.av{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:900 20px 'Nunito';color:#fff;background:linear-gradient(180deg,#ffd46b,#ff9d2e);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 5px 0 #b86a00,0 10px 16px rgba(40,10,120,.35);border:2px solid #fff}
+.greet small{display:block;font:900 11px 'Nunito';letter-spacing:1.5px;color:#e3d7ff}
+.greet b{display:block;font:900 18px 'Nunito';color:#fff;margin-top:1px}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:99px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.28);font:900 15px 'Nunito';color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.2)}
+#uid{display:none}
+
+/* ---------- main ---------- */
+main{position:relative;z-index:2;max-width:520px;margin:-6px auto 0;padding:0 12px 140px}
+section{display:none;flex-direction:column;gap:14px;padding-top:14px}
+section.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wordmark{text-align:center;padding:14px 0 2px;color:#fff}
+.wordmark h1{font:900 42px 'Nunito';font-style:italic;letter-spacing:1px;color:#ffd84d;text-shadow:0 4px 0 #b86a00,0 8px 0 #7a4700,0 14px 20px rgba(30,0,80,.4)}
+.wordmark .bigc{font:900 46px 'Nunito';color:#fff;text-shadow:0 4px 0 #2a1270,0 8px 16px rgba(30,0,80,.35);margin-top:4px}
+.trend{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 16px 6px 6px;border-radius:99px;background:rgba(40,10,120,.45);color:#fff;font:900 14px 'Nunito';border:2px solid rgba(255,255,255,.2)}
+
+/* ---------- cards ---------- */
+.card{position:relative;padding:16px;border-radius:26px;background:linear-gradient(180deg,#ffffff,#f4f0ff);box-shadow:0 10px 0 #c9bdf5,0 22px 30px rgba(60,20,160,.25);border:2px solid #fff}
+.card.dark{background:linear-gradient(180deg,#5a2fe0,#3a1aa8);color:#fff;border-color:#8a6bff;box-shadow:0 10px 0 #2a1270,0 22px 30px rgba(30,0,90,.4)}
+.card.dark p,.card.dark small{color:#dcd0ff}
+.card.dark b{color:#fff}
+.card h2{font:900 19px 'Nunito';color:var(--ink);margin-bottom:4px}
+.card.dark h2{color:#fff}
+.sticker{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;font:900 12px 'Nunito';letter-spacing:1px;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#8a5cff,#5a2fe0);box-shadow:0 4px 0 #2a1270}
+.sticker.y{background:linear-gradient(180deg,#ffe27a,#ffc93c);color:#6b4500;box-shadow:0 4px 0 #b86a00}
+
+/* ---------- rewards table ---------- */
+.rwrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:2px dashed #e0d8ff;font:800 14px 'Nunito';color:var(--ink)}
+.rwrow:last-child{border:0}
+.rwrow span{display:flex;align-items:center;gap:6px}
+.rwrow em{font-style:normal;font:900 13px 'Nunito';color:#16974a;word-break:break-all;text-align:right}
+
+/* ---------- chunky 3D buttons ---------- */
+button{position:relative;font:900 16px 'Nunito';color:#fff;border:none;cursor:pointer;border-radius:20px;padding:13px 18px;
+  background:linear-gradient(180deg,#9b73ff 0%,#7b4dff 55%,#6a3cf2 100%);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 7px 0 #3a1aa8,0 14px 20px rgba(30,0,90,.35);
+  transform:translateY(var(--ty,0px)) perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .12s ease-out,box-shadow .12s ease-out,filter .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:3px solid #fff}
+button.pressed:not(:disabled){--ty:6px;box-shadow:inset 0 3px 0 rgba(255,255,255,.2),0 1px 0 #3a1aa8,0 4px 8px rgba(30,0,90,.3)}
+button:disabled{background:linear-gradient(180deg,#cfc6ea,#b9afdc);color:#7d74a3;box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 6px 0 #9a91c2,0 10px 14px rgba(40,20,80,.2);cursor:default}
+.b-green{background:linear-gradient(180deg,#6df59a 0%,#2fd46b 55%,#21b855 100%);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 8px 0 var(--grn-d),0 16px 22px rgba(0,60,20,.3)}
+.b-green.pressed:not(:disabled){box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 1px 0 var(--grn-d),0 4px 8px rgba(0,60,20,.3)}
+.b-yel{color:#4a2c00;background:linear-gradient(180deg,#ffe27a 0%,#ffc93c 55%,#ffad1f 100%);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 8px 0 var(--yel-d),0 16px 22px rgba(90,40,0,.3);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.b-yel.pressed:not(:disabled){box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 1px 0 var(--yel-d),0 4px 8px rgba(90,40,0,.3)}
+.b-white{color:#5a2fe0;background:linear-gradient(180deg,#ffffff,#efe9ff);box-shadow:inset 0 3px 0 #fff,0 8px 0 #bcaef0,0 16px 20px rgba(60,20,160,.25)}
+.b-white.pressed:not(:disabled){box-shadow:inset 0 3px 0 #fff,0 1px 0 #bcaef0,0 4px 8px rgba(60,20,160,.25)}
+.b-red{background:linear-gradient(180deg,#ff7b92,#ff4d6d 55%,#e8334f);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 8px 0 var(--red-d),0 16px 22px rgba(120,0,30,.3)}
+.b-red.pressed:not(:disabled){box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 1px 0 var(--red-d),0 4px 8px rgba(120,0,30,.3)}
+.wide{width:100%}
+.sm{font-size:14px;padding:10px 14px;border-radius:16px}
+
+/* ---------- home bits ---------- */
+.promo{display:flex;align-items:center;gap:12px}
+.streak{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 4px}
+.dayc{display:flex;flex-direction:column;align-items:center;gap:6px;font:900 11px 'Nunito';color:var(--mu)}
+.dayc .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:#fff;border:3px dashed #cbbcf7}
+.dayc .ic .bnbcoin{width:30px;height:30px;border-width:2px}
+.dayc.now .ic{background:linear-gradient(180deg,#ffe27a,#ffc93c);border:3px solid #fff;box-shadow:0 4px 0 #b86a00}
+.dayc.now{color:#b86a00}
+.dayc.done .ic{background:linear-gradient(180deg,#6df59a,#2fd46b);border:3px solid #fff;box-shadow:0 4px 0 var(--grn-d)}
+.dayc small{font:900 12px 'Nunito';color:#7a5200}
+
+/* ---------- tasks ---------- */
+.board{position:relative;padding:18px;border-radius:26px;background:linear-gradient(180deg,#7a4cff,#5a2fe0);color:#fff;box-shadow:0 10px 0 #2a1270,0 22px 30px rgba(30,0,90,.35);border:2px solid #9d7dff}
+.board h2{font:900 26px 'Nunito';color:#fff;font-style:italic}
+.board p{color:#e3d9ff}
+.prog{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:20px;background:rgba(20,0,70,.35);border:2px solid rgba(255,255,255,.15)}
+.ring{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#ffc93c var(--pct,0%),rgba(255,255,255,.18) 0);font:900 15px 'Nunito';color:#fff;box-shadow:inset 0 0 0 6px #3a1aa8}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffe27a,#ffc93c);width:var(--pct,0%)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-radius:24px;background:#fff;box-shadow:0 8px 0 #c9bdf5,0 16px 22px rgba(60,20,160,.2)}
+.cats button{padding:10px 4px;font:900 14px 'Nunito';color:#5a2fe0;background:linear-gradient(180deg,#f3efff,#e4dcff);box-shadow:inset 0 2px 0 #fff,0 5px 0 #bcaef0;border-radius:16px}
+.cats button.on{color:#4a2c00;background:linear-gradient(180deg,#ffe27a,#ffc93c);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 var(--yel-d)}
+.cats button.pressed:not(:disabled){--ty:4px}
+.tlist{display:flex;flex-direction:column;gap:12px}
+.tpanel{display:none;flex-direction:column;gap:12px}
+.tpanel.on{display:flex}
+.task{display:flex;align-items:center;gap:12px;padding:14px;border-radius:24px;background:linear-gradient(180deg,#ffffff,#f4f0ff);box-shadow:0 8px 0 #cfc3f5,0 16px 22px rgba(60,20,160,.18);border:2px solid #fff}
+.ti{width:58px;height:58px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:26px;background:linear-gradient(145deg,#4b2cc8,#2a1270);box-shadow:inset 0 3px 0 rgba(255,255,255,.2),0 5px 0 #1a0a50}
+.ti.yt{background:linear-gradient(145deg,#ff4d6d,#b81f3f)}
+.ti svg{width:28px;height:28px;fill:#fff}
+.tm{flex:1;min-width:0}
+.tm b{display:block;font:900 16px 'Nunito'}
+.tm small{display:block;font:800 12px 'Nunito';color:var(--mu);margin-top:2px}
+.reward{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 12px;border-radius:99px;font:900 13px 'Nunito';color:#6b3c00;background:linear-gradient(180deg,#ffe27a,#ffc93c);box-shadow:0 3px 0 #b86a00}
+.task button{flex:none;min-width:98px;padding:12px 10px;font-size:14px}
+.task button:disabled{background:linear-gradient(180deg,#cfc6ea,#b9afdc)}
+
+/* ---------- ads ---------- */
+.adcard{display:flex;align-items:center;gap:12px;padding:14px;border-radius:24px;background:linear-gradient(180deg,#ffffff,#f4f0ff);box-shadow:0 8px 0 #cfc3f5,0 16px 22px rgba(60,20,160,.18);border:2px solid #fff}
+.adrow{display:flex;align-items:center;gap:12px}
+.adtab{cursor:pointer}
+.art{width:60px;height:60px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:28px;background:linear-gradient(145deg,#ff8fb1,#ff4d6d);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 5px 0 #b81f3f}
+.info{flex:1;min-width:0}
+.info b{display:block;font:900 16px 'Nunito'}
+.info em{font-style:normal;font:900 13px 'Nunito';color:#16974a;display:inline-flex;align-items:center;gap:4px}
+.info small{display:block;font:800 12px 'Nunito';color:var(--mu);margin-top:2px}
+.adcard button{flex:none;min-width:96px;padding:12px 10px;font-size:14px}
+
+/* ---------- friends ---------- */
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.step{padding:12px 8px;border-radius:20px;text-align:center;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.22);font:900 13px 'Nunito';color:#fff}
+.step i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(180deg,#ffe27a,#ffc93c);color:#6b3c00;font-style:normal;box-shadow:0 3px 0 #b86a00}
+.linkbox{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;margin-top:12px;border-radius:20px;background:rgba(20,0,70,.35);border:2px dashed rgba(255,255,255,.35)}
+.linkbox textarea{flex:1;min-width:0;resize:none;border:none;background:transparent;box-shadow:none;color:#fff;font:800 13px 'Nunito';padding:6px;word-break:break-all;outline:none}
+.linkbox button{flex:none;padding:10px 12px;font-size:14px}
+.hrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:2px dashed #e0d8ff;font:800 14px 'Nunito'}
+.hrow:last-child{border:0}
+
+/* ---------- wallet ---------- */
+.vault{padding:14px 16px;border-radius:26px;background:linear-gradient(180deg,#3a1aa8,#2a1270);color:#fff;box-shadow:0 10px 0 #180760,0 22px 30px rgba(20,0,70,.45);border:2px solid #7b4dff;text-align:center}
+.vcoin{display:flex;flex-direction:column;align-items:center;gap:4px}
+.vbal{font:900 34px 'Nunito';color:#fff;text-shadow:0 4px 0 #180760;margin-top:6px}
+.vault p{color:#d6cbff}
+.amtrow{position:relative;margin-top:12px}
+input{font:800 15px 'Nunito';color:var(--ink);outline:none;width:100%;padding:13px 14px;border-radius:18px;background:#fff;border:3px solid #d6ccff;box-shadow:inset 0 3px 6px rgba(60,20,160,.12)}
+input:focus{border-color:#7b4dff}
+input::placeholder{color:#a79cc9}
+.amtrow input{padding-right:110px}
+.amtrow .maxb{position:absolute;right:6px;top:6px;bottom:6px;padding:0 14px;border-radius:14px;font-size:14px}
+#addr{margin-top:12px}
+.min{font:800 14px 'Nunito';color:var(--mu);margin:4px 0 2px}
+.min span{color:#16974a;font:900 15px 'Nunito'}
+.st{font:900 12px 'Nunito';padding:5px 12px;border-radius:99px;color:#fff;white-space:nowrap}
+.st.pr{background:linear-gradient(180deg,#ffd46b,#ffad1f);color:#5a3200}
+.st.ap{background:linear-gradient(180deg,#6df59a,#2fd46b)}
+.st.de{background:linear-gradient(180deg,#ff8fa5,#ff4d6d)}
+
+/* ---------- bottom nav (center Ads button) ---------- */
+nav{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(96%,480px);z-index:9;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:10px 6px 8px;border-radius:30px;background:linear-gradient(180deg,#ffffff,#f1ecff);box-shadow:inset 0 2px 0 #fff,0 10px 0 #b9aee9,0 22px 34px rgba(40,10,120,.35)}
+nav .ni{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border:none;background:transparent;box-shadow:none;color:#9489c2;font:900 12px 'Nunito';transform:none;border-radius:16px;text-shadow:none}
+nav .ni:active,nav .ni.pressed{transform:translateY(2px);box-shadow:none}
+nav .ni svg{display:block;width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+nav .ni.on{color:#e0a000}
+nav .ni.on svg{filter:drop-shadow(0 3px 0 #b86a00)}
+nav .badge{position:absolute;top:0;right:12px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:grid;place-items:center;font:900 12px 'Nunito';color:#fff;background:linear-gradient(180deg,#ff7b92,#ff4d6d);border:2px solid #fff;box-shadow:0 3px 0 var(--red-d)}
+nav .badge:empty{display:none}
+nav .mid{position:relative;top:-26px;display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:transparent;box-shadow:none;color:#5a2fe0;font:900 12px 'Nunito';padding:0}
+nav .mid .wand{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:900 15px 'Nunito';color:#fff;background:radial-gradient(circle at 35% 28%,#b59aff,#7b4dff 55%,#4a20c8);border:5px solid #fff;box-shadow:inset 0 4px 0 rgba(255,255,255,.35),0 8px 0 #2a1270,0 14px 22px rgba(30,0,90,.4)}
+nav .mid .wand .bl{width:34px;height:34px;fill:#ffd84d}
+nav .mid.pressed .wand{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,255,255,.25),0 3px 0 #2a1270}
+nav .mid.on{color:#2a1270}
+
+/* ---------- gate ---------- */
+#gate{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;background:radial-gradient(ellipse 100% 60% at 50% 0%,#b59aff,#7b4dff 45%,#4a20c8)}
+#gate h2{font:900 30px 'Nunito';color:#fff;text-shadow:0 4px 0 #2a1270}
+#gate p{color:#eee8ff}
+#channels{width:100%;max-width:400px;display:grid;gap:12px}
+.jrow{display:flex;align-items:center;gap:12px;padding:12px;border-radius:24px;background:linear-gradient(180deg,#ffffff,#f1ecff);box-shadow:0 8px 0 #c9bdf5;text-align:left}
+.jrow b{flex:1;font:900 16px 'Nunito';color:var(--ink)}
+.jrow a{flex:none;padding:10px 16px;border-radius:16px;font:900 14px 'Nunito';color:#5a2fe0;text-decoration:none;background:#e4dcff;box-shadow:0 4px 0 #bcaef0}
+#channels .check{width:100%;margin-top:6px}
+body.locked .topbar,body.locked main,body.locked nav{display:none!important}
+#toast{position:fixed;top:14px;left:5%;right:5%;z-index:80;display:none;padding:14px;border-radius:24px;text-align:center;font:900 15px 'Nunito';color:#fff;background:linear-gradient(180deg,#9b73ff,#5a2fe0);box-shadow:0 8px 0 #2a1270,0 14px 22px rgba(20,0,70,.35)}
+
+/* ---------- confirm popup ---------- */
+#mo{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(30,8,90,.6)}
+.mbox{width:100%;max-width:380px;text-align:center;animation:mpop .3s ease}
+@keyframes mpop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.mbox h3{font:900 21px 'Nunito';color:var(--ink);margin-bottom:10px}
+.mdet{text-align:left;padding:14px;border-radius:22px;background:#f4f0ff;margin:10px 0;border:2px dashed #cbbcf7}
+.mdet small{display:block;font:900 11px 'Nunito';color:var(--mu);letter-spacing:.5px;text-transform:uppercase;margin-top:8px}
+.mdet small:first-child{margin-top:0}
+.mdet b{display:block;word-break:break-all;font:900 15px 'Nunito';margin-top:2px}
+.mdet b.amt{font:900 24px 'Nunito';color:#16974a}
+.mdet .net{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:99px;font:900 13px 'Nunito';color:#fff;background:linear-gradient(180deg,#9b73ff,#5a2fe0)}
+.mwarn{margin:8px 2px 12px;font:800 13px 'Nunito';color:var(--red-d)}
+.mbtn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.fx{position:fixed;z-index:70;pointer-events:none;border-radius:99px;background:radial-gradient(circle,rgba(255,255,255,.6),transparent 70%);animation:glow .4s ease-out forwards}
+@keyframes glow{to{opacity:0;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<!-- snow (decor only) -->
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div id="toast" role="status"></div>
+
+<!-- ===== CHANNEL GATE (join channels first) ===== -->
+<div id="gate">
+  <div class="bnbcoin xl"><svg class="bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 3.2L12 8.9 8.8 5.7zM12 15.1l3.2 3.2L12 21.5l-3.2-3.2zM5.7 8.8L8.9 12l-3.2 3.2L2.5 12zM18.3 8.8L21.5 12l-3.2 3.2L15.1 12zM12 9.4l2.6 2.6-2.6 2.6-2.6-2.6z"/></svg></div>
+  <h2 id="gate-msg">Loading…</h2>
+  <div id="channels" hidden>
+    <p>One quick step. Join these to start earning $BNB.</p>
+    <div class="jrow"><div class="bnbcoin md"><svg class="bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 3.2L12 8.9 8.8 5.7zM12 15.1l3.2 3.2L12 21.5l-3.2-3.2zM5.7 8.8L8.9 12l-3.2 3.2L2.5 12zM18.3 8.8L21.5 12l-3.2 3.2L15.1 12zM12 9.4l2.6 2.6-2.6 2.6-2.6-2.6z"/></svg></div><b>Official Channel</b><a href="#" data-link="https://t.me/updatechanneluta">Join</a></div>
+    <div class="jrow"><div class="bnbcoin md"><svg class="bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 3.2L12 8.9 8.8 5.7zM12 15.1l3.2 3.2L12 21.5l-3.2-3.2zM5.7 8.8L8.9 12l-3.2 3.2L2.5 12zM18.3 8.8L21.5 12l-3.2 3.2L15.1 12zM12 9.4l2.6 2.6-2.6 2.6-2.6-2.6z"/></svg></div><b>Payment Channel</b><a href="#" data-link="https://t.me/freeappsairdrops">Join</a></div>
+    <button class="b-green check" id="verify">✓ I'VE JOINED</button>
+  </div>
+</div>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="trow">
+    <div class="me">
+      <div class="av" id="avatar">B</div>
+      <div class="greet"><small>WELCOME BACK</small><b id="hname">Player</b></div>
+    </div>
+    <div class="chip"><span class="bnbcoin sm"><svg class="bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 3.2L12 8.9 8.8 5.7zM12 15.1l3.2 3.2L12 21.5l-3.2-3.2zM5.7 8.8L8.9 12l-3.2 3.2L2.5 12zM18.3 8.8L21.5 12l-3.2 3.2L15.1 12zM12 9.4l2.6 2.6-2.6 2.6-2.6-2.6z"/></svg></span><span id="cp">0</span></div>
+  </div>
+  <div id="uid">ID: -</div>
+</div>
+
+<main>
+
+<!-- ===== HOME ===== -->
+<section id="home" class="on">
+  <div class="wordmark">
+    <h1>BNB 1</h1>
+    <div class="bigc"><span id="bal">0</span></div>
+    <div class="trend"><span class="bnbcoin sm"><svg class="bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 3.2L12 8.9 8.8 5.7zM12 15.1l3.2 3.2L12 21.5l-3.2-3.2zM5.7 8.8L8.9 12l-3.2 3.2L2.5 12zM18.3 8.8L21.5 12l-3.2 3.2L15.1 12zM12 9.4l2.6 2.6-2.6 2.6-2.6-2.6z"/></svg></span> Available balance</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <button class="b-green" data-tab="profile" style="padding:16px 8px">💼 Withdraw</button>
+    <button class="b-white" data-go="ads" style="padding:16px 8px">✦ Earn more</button>
+  </div>
+
+  <div class="card">
+    <h2>Rewards</h2>
+    <div class="rwrow"><span>Daily Claim</span><em>0.000000047361 BNB</em></div>
+    <div class="rwrow"><span>Per Task</span><em>0.000004266758 BNB</em></div>
+    <div class="rwrow"><span>Per Referral</span><em>0.000004266758 BNB</em></div>
+    <div class="rwrow"><span>Per Ad</span><em>0.000000094722 BNB</em></div>
+    <div class="rwrow"><span>Minimum Withdrawal</span><em>0.000028416606 BNB</em></div>
+  </div>
+
+  <div class="card">
+    <div class="promo">
+      <div style="flex:1">
+        <span class="sticker y">Daily gift</span>
+        <h2 style="margin-top:8px">Daily streak</h2>
+        <p>Claim your gift every 24 hours. Come back daily!</p>
+      </div>
+      <div style="font-size:54px">🎁</div>
+    </div>
+    <div class="streak" id="streak"></div>
+    <button class="b-green wide dailybtn" style="margin-top:12px">CLAIM DAILY</button>
+  </div>
+
+  <div class="card dark adtab" data-adsbtn>
+    <div class="adrow">
+      <div class="art">🎬</div>
+      <div style="flex:1;min-width:0">
+        <span class="sticker y">Watch ads</span>
+        <h2 style="margin-top:8px">Unlimited ads</h2>
+        <p>Watch the full ad and earn <b><span id="adrw2">200,000</span> $BNB</b> each time.</p>
+      </div>
+    </div>
+    <button class="b-yel wide" data-adsbtn style="margin-top:12px">▶ WATCH ADS</button>
+  </div>
+</section>
+
+<!-- ===== TASKS (Social / Ads / Daily) ===== -->
+<section id="earn">
+  <div class="board">
+    <span class="sticker">Mission board</span>
+    <h2 style="margin-top:8px">Tasks</h2>
+    <p>Quick missions, real rewards.</p>
+    <div class="prog">
+      <div class="ring" id="ring">0/4</div>
+      <div style="flex:1">
+        <b style="color:#fff;font:900 16px 'Nunito'">Missions done</b>
+        <div class="bar"><i id="barfill"></i></div>
+        <small style="color:#e3d9ff;font:800 13px 'Nunito'">Per task: <span id="left">0.000004266758</span> BNB</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="cats" id="cats">
+    <button class="on" data-cat="social">Social</button>
+    <button data-cat="ads">Ads</button>
+    <button data-cat="daily">Daily</button>
+  </div>
+
+  <div class="tlist">
+    <!-- Social: all Telegram and YouTube tasks -->
+    <div class="tpanel on" data-panel="social" id="tasks"></div>
+
+    <!-- Ads: unlimited ads, click to watch -->
+    <div class="tpanel" data-panel="ads">
+      <div class="card dark">
+        <span class="sticker y">Unlimited ads</span>
+        <h2 style="margin-top:8px">Watch and earn</h2>
+        <p>Each ad gives <b><span id="adrw">200,000</span> $BNB</b>. Watch the full ad, then claim.</p>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;font:900 14px 'Nunito';color:#fff"><span>Ads watched</span><b id="adcount" style="color:#ffd84d">0</b></div>
+      </div>
+      <div id="ulist" style="display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+
+    <!-- Daily: daily bonus -->
+    <div class="tpanel" data-panel="daily">
+      <div class="task">
+        <div class="ti"><span>🎁</span></div>
+        <div class="tm"><b>Daily bonus</b><small>Claim once every 24 hours</small><span class="reward"><span class="bnbcoin xs"><svg class="bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 3.2L12 8.9 8.8 5.7zM12 15.1l3.2 3.2L12 21.5l-3.2-3.2zM5.7 8.8L8.9 12l-3.2 3.2L2.5 12zM18.3 8.8L21.5 12l-3.2 3.2L15.1 12zM12 9.4l2.6 2.6-2.6 2.6-2.6-2.6z"/></svg></span> 0.000000047361 BNB</span></div>
+        <button class="b-green dailybtn">Claim</button>
+      </div>
+      <div class="card">
+        <h2>Daily streak</h2>
+        <p>Claim every day to keep your streak going.</p>
+        <div class="streak" id="streak2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FRIENDS (invite + team history) ===== -->
+<section id="team">
+  <div class="card dark">
+    <span class="sticker y">Friends</span>
+    <h2 style="margin-top:8px">Invite & earn</h2>
+    <div class="steps">
+      <div class="step"><i>1</i>Share your link</div>
+      <div class="step"><i>2</i>Friend joins</div>
+      <div class="step"><i>3</i>You get $BNB</div>
+    </div>
+    <div class="linkbox">
+      <textarea id="link" readonly rows="2" aria-label="Your referral link"></textarea>
+      <button class="b-white" id="copy">Copy</button>
+    </div>
+    <button class="b-yel wide" id="share" style="margin-top:12px">⬆ INVITE FRIENDS</button>
+  </div>
+
+  <div class="card">
+    <h2>My team</h2>
+    <p>Total referrals: <b id="refs-total">0</b></p>
+    <div id="refs" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- ===== WALLET ===== -->
+<section id="profile">
+  <div class="vault">
+    <div class="vcoin">
+      <span class="bnbcoin lg"><svg class="bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 3.2L12 8.9 8.8 5.7zM12 15.1l3.2 3.2L12 21.5l-3.2-3.2zM5.7 8.8L8.9 12l-3.2 3.2L2.5 12zM18.3 8.8L21.5 12l-3.2 3.2L15.1 12zM12 9.4l2.6 2.6-2.6 2.6-2.6-2.6z"/></svg></span>
+      <div class="vbal" id="wbal">0</div>
+    </div>
+    <button class="b-white sm" id="proof" style="margin-top:12px;width:100%">🛡 Payout proof</button>
+  </div>
+
+  <div class="card" id="pw">
+    <h2>Withdraw</h2>
+    <p class="min">Minimum withdraw: <span id="rules">0.000028416606 BNB</span></p>
+    <div class="amtrow"><input id="amt" type="number" inputmode="numeric" placeholder="Amount of $BNB"><button type="button" class="b-yel maxb" id="max">MAX</button></div>
+    <input id="addr" placeholder="BEP20 wallet address (0x…)" autocomplete="off">
+    <button class="b-green wide" id="wd" style="margin-top:14px">⬇ WITHDRAW</button>
+  </div>
+
+  <div class="card" id="ph">
+    <h2>Withdrawal history</h2>
+    <div id="hist" style="margin-top:6px"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== BOTTOM NAV (center Ads button) ===== -->
+<nav>
+  <button class="ni on" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</button>
+  <button class="ni" data-tab="earn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 4-4M8 16h8"/></svg>Tasks<span class="badge" id="badge-earn"></span></button>
+  <button class="mid" data-adsbtn id="midbtn"><span class="wand"><svg class="bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 3.2L12 8.9 8.8 5.7zM12 15.1l3.2 3.2L12 21.5l-3.2-3.2zM5.7 8.8L8.9 12l-3.2 3.2L2.5 12zM18.3 8.8L21.5 12l-3.2 3.2L15.1 12zM12 9.4l2.6 2.6-2.6 2.6-2.6-2.6z"/></svg></span>Ads</button>
+  <button class="ni" data-tab="team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2 .6 3.5 2.4 3.5 5"/></svg>Friends</button>
+  <button class="ni" data-tab="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h16a2 2 0 012 2v10H3zM3 7l13-4v4M16 14h2"/></svg>Wallet</button>
+</nav>
+
+<div id="mo" hidden>
+  <div class="card mbox" role="dialog" aria-modal="true">
+    <h3>Confirm withdrawal</h3>
+    <div class="mdet">
+      <small>Wallet address</small><b id="m-addr"></b>
+      <small>Withdrawal amount</small><b class="amt" id="m-amt"></b>
+      <small>Network</small><span class="net">BEP-20 (BSC)</span>
+    </div>
+    <p class="mwarn">⚠️ Wrong address or network means your funds are lost forever.</p>
+    <div class="mbtn"><button type="button" class="b-red" id="m-no">Re-enter</button><button type="button" class="b-green" id="m-ok">Confirm</button></div>
+  </div>
+</div>
+
+<script>
+/* ===================================================================
+   CONFIG (change these for the new bot)
+   =================================================================== */
+const BOT='BNBRewardTg_Bot';                     // bot username without @
+const ADSGRAM_BLOCK='67143';                     // rewarded ad block
+const ADSGRAM_INTERSTITIAL_BLOCK='PASTE_INTERSTITIAL_BLOCK_ID'; // popup block (keep PASTE… to disable)
+const INTER_EVERY=2, INTER_COOLDOWN=30000, INTER_OPEN_DELAY=1500;
+const PROOF_URL='https://t.me/freeappsairdrops';        // "Payout proof" opens the payment channel
+let API='https://usdc-one-2-a7me.onrender.com';  // server URL
+async function findApi(){
+  try{const r=await fetch('/api/ping',{signal:AbortSignal.timeout(60000)});const d=await r.json();if(d.version==='babydoge-bank-pg-v1')API=location.origin}catch(e){}
+}
+// BNB logo (inline SVG, used wherever $BNB is shown)
+const BL='<svg class="bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 3.2L12 8.9 8.8 5.7zM12 15.1l3.2 3.2L12 21.5l-3.2-3.2zM5.7 8.8L8.9 12l-3.2 3.2L2.5 12zM18.3 8.8L21.5 12l-3.2 3.2L15.1 12zM12 9.4l2.6 2.6-2.6 2.6-2.6-2.6z"/></svg>';
+const TG='M21.5 3.5L2.5 11l5.5 2 2 6 3-3.500 5 3.500zM9 13l9-6.500-7 8z', YT='M3 6h18a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V7a1 1 0 011-1zM10 9v6l5-3z';
+// All tasks show under Social (Telegram + YouTube)
+const TASKS=[
+  ['tg2','Join Payment Channel','https://t.me/freeappsairdrops'],
+  ['tg3','Join Telegram channel 3','https://t.me/updatechanneluta'],
+  ['yt1','YouTube channel 1','https://youtube.com/@cryptotech2.1?si=IBw6UMzn5TIhIK7w']];
+const DAY=864e5;
+
+/* ===================================================================
+   SNOW (decor)
+   =================================================================== */
+(function snow(){
+  const box=document.getElementById('snow');if(!box)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<18;i++){
+    const f=document.createElement('span');f.className='flake';f.textContent='❄';
+    f.style.left=(Math.random()*100)+'%';
+    f.style.fontSize=(8+Math.random()*12)+'px';
+    f.style.animationDuration=(9+Math.random()*12)+'s';
+    f.style.animationDelay=(-Math.random()*12)+'s';
+    box.appendChild(f);
+  }
+})();
+
+/* ===================================================================
+   HELPERS
+   =================================================================== */
+const $=id=>document.getElementById(id), fmt=n=>Math.floor(+n||0).toLocaleString('en-US');
+const sh=n=>{n=+n||0;return n>=1e9?+(n/1e9).toFixed(2)+'B':n>=1e6?+(n/1e6).toFixed(2)+'M':n>=1e4?+(n/1e3).toFixed(1)+'K':fmt(n)};
+const tg=window.Telegram&&Telegram.WebApp, user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+const INIT=(tg&&tg.initData)||'';
+try{tg&&tg.ready();tg&&tg.expand()}catch(e){}
+let S=null, offset=0, busy=false, adToken=null, opened={};
+let dev='', hw='', blocked=false;
+const validId=v=>/^[\w-]{10,64}$/.test(v||'');
+const store=(method,...args)=>new Promise(done=>{
+  const t=setTimeout(()=>done(null),1500);
+  try{ if(!tg.isVersionAtLeast('9.0'))throw 0; tg.DeviceStorage[method](...args,(err,val)=>{clearTimeout(t);done(err?null:val)}) }
+  catch(e){clearTimeout(t);done(null)}
+});
+async function sha(text){
+  try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}
+}
+function hardware(){
+  const p=[navigator.platform,navigator.hardwareConcurrency,navigator.deviceMemory,navigator.maxTouchPoints,
+    Math.min(screen.width,screen.height),Math.max(screen.width,screen.height),screen.colorDepth,devicePixelRatio,
+    Intl.DateTimeFormat().resolvedOptions().timeZone];
+  try{const c=document.createElement('canvas'),x=c.getContext('2d');x.font='18px Arial';x.fillStyle='#f60';x.fillRect(10,2,80,20);x.fillStyle='#069';x.fillText('BNB-device',2,18);p.push(c.toDataURL())}catch(e){}
+  try{const g=document.createElement('canvas').getContext('webgl'),i=g.getExtension('WEBGL_debug_renderer_info');p.push(g.getParameter(i.UNMASKED_VENDOR_WEBGL),g.getParameter(i.UNMASKED_RENDERER_WEBGL),g.getParameter(g.MAX_TEXTURE_SIZE))}catch(e){}
+  return p.join('|');
+}
+async function identify(){
+  let local='',cookie='';
+  try{local=localStorage.getItem('ax_did')}catch(e){}
+  try{cookie=(document.cookie.match(/(?:^|; )ax_did=([^;]+)/)||[])[1]}catch(e){}
+  const saved=await store('getItem','ax_did');
+  dev=[saved,local,cookie].find(validId)||Date.now()+'-'+Math.random().toString(16).slice(2);
+  try{localStorage.setItem('ax_did',dev)}catch(e){}
+  try{document.cookie='ax_did='+dev+';max-age=63072000;path=/;SameSite=Lax;Secure'}catch(e){}
+  await store('setItem','ax_did',dev);
+  hw=await sha(hardware());
+}
+function block(msg){
+  blocked=true;
+  document.body.classList.add('locked');$('channels').hidden=true;$('gate').style.display='flex';
+  $('gate-msg').textContent='🚫 Multiple accounts detected';
+  let p=$('block-msg');
+  if(!p){p=document.createElement('p');p.id='block-msg';$('gate').append(p)}
+  p.textContent=msg||'This device is already used by another account. Only one account per device is allowed.';
+}
+
+/* Adsgram */
+let adsgram=null, inter=null;
+try{if(window.Adsgram){
+  adsgram=window.Adsgram.init({blockId:ADSGRAM_BLOCK});
+  if(ADSGRAM_INTERSTITIAL_BLOCK&&!ADSGRAM_INTERSTITIAL_BLOCK.startsWith('PASTE'))inter=window.Adsgram.init({blockId:ADSGRAM_INTERSTITIAL_BLOCK});
+}}catch(e){}
+
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3000)}
+function open_(u){if(tg&&u.startsWith('https://t.me/')&&tg.openTelegramLink)tg.openTelegramLink(u);else if(tg&&tg.openLink)tg.openLink(u);else window.open(u,'_blank')}
+
+/* ===================================================================
+   API
+   =================================================================== */
+async function api(path,body){
+  if(blocked)return{ok:false,error:'Blocked'};
+  if(!INIT)return{ok:false,error:'Open this app from the bot (Open button) to load your live data.'};
+  try{
+    const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json','x-init-data':INIT,'x-device-id':dev,'x-device-fp':dev,'x-device-fp2':dev,'x-ts':String(Date.now()),'x-nonce':Date.now()+'-'+Math.random().toString(16).slice(2)},body:JSON.stringify({...body,hw}),signal:AbortSignal.timeout(60000)});
+    const d=await r.json();
+    if(d.code==='DEVICE_BLOCKED'){if(!blocked)block(d.error);return d}
+    if(d.data)set(d.data);
+    if(!r.ok&&!d.error)d.error='Server error ('+r.status+')';
+    if(r.status===401)d.error='Session expired. Close the app and open it again from the bot.';
+    if(d.code==='NOT_JOINED'||(d.missing&&d.missing.length)||/join all channels|verify channels/i.test(d.error||''))gate();
+    return d;
+  }catch(e){return{ok:false,error:'Server did not respond. Try again in a minute.'}}
+}
+function showLock(msg,joinMode){
+  document.body.classList.add('locked');
+  $('gate').style.display='flex';
+  $('gate-msg').textContent=msg;
+  $('channels').hidden=!joinMode;
+}
+function unlock(){
+  if(blocked)return;
+  document.body.classList.remove('locked');
+  $('gate').style.display='none';
+  if(!openShown){openShown=true;setTimeout(()=>showPopup(true),INTER_OPEN_DELAY)}
+}
+function gate(){if(blocked)return;showLock('Join both channels to open the app.',true)}
+function set(d){S=d;offset=d.serverTime-Date.now();render()}
+
+const dailyLeft=()=>((S&&S.daily&&+S.daily.lastClaim)||0)+DAY-(Date.now()+offset);
+const rules=()=>({min:(S&&S.rules&&+S.rules.minWithdraw)||6e7});
+const refs=()=>((S&&S.referrals)||[]).filter(r=>r.id);
+const watched=()=>(S&&S.ads&&+S.ads.watched)||0;
+const esc=s=>String(s).replace(/[^\w.\- ]/g,'');
+
+function renderRefStats(){
+  const list=refs().filter(r=>+r.bonus>0);
+  const total=S&&S.refStats?S.refStats.total:list.length;
+  $('refs-total').textContent=fmt(total);
+  $('refs').innerHTML=list.length?list.map(r=>'<div class="hrow"><span>ID '+esc(r.id)+'</span><b style="color:#16974a">+'+fmt(r.bonus)+'</b></div>').join('')
+    :'<p>No friends yet. Share your link to start.</p>';
+}
+const badge=v=>{const k=String(v).toUpperCase(),b=k==='PAID'?['ap','Approved']:k==='DECLINED'?['de','Declined']:['pr','Processing'];return '<span class="st '+b[0]+'">'+b[1]+'</span>'};
+
+function timer(){
+  if(!S)return;const l=dailyLeft();
+  const label=l>0?'NEXT GIFT '+new Date(l).toISOString().slice(11,19):'CLAIM DAILY';
+  document.querySelectorAll('.dailybtn').forEach(b=>{b.disabled=busy||l>0;b.textContent=label});
+  const s1=$('streak'),s2=$('streak2');
+  if(s1)s1.innerHTML=renderStreak(l>0);
+  if(s2)s2.innerHTML=renderStreak(l>0);
+}
+// Streak: 7 days. Server gives one daily claim per 24h, so today = claimed or not.
+function renderStreak(claimedToday){
+  const coin='<span class="bnbcoin sm">'+BL+'</span>';
+  const icons=[coin,coin,coin,coin,coin,coin,'🎁'];
+  return icons.map((ic,i)=>{
+    const cls=i===0?(claimedToday?'done':'now'):'';
+    return '<div class="dayc '+cls+'"><div class="ic">'+ic+'</div><small>'+(i===0?'Today':'Day '+(i+1))+'</small></div>';
+  }).join('');
+}
+
+function render(){
+  if(!S)return;
+  $('bal').textContent=$('wbal').textContent=fmt(S.balance);
+  $('cp').textContent=sh(S.balance);
+  $('hname').textContent=user&&user.first_name?user.first_name:(user&&user.username?'@'+user.username:'Player');
+  $('avatar').textContent=($('hname').textContent||'B').replace('@','').slice(0,2).toUpperCase();
+  $('uid').textContent=user?'ID: '+user.id:'ID: -';
+  $('adcount').textContent=fmt(watched());
+  const adr=fmt((S.ads&&S.ads.reward)||2e5);
+  $('adrw').textContent=adr;
+  if($('adrw2'))$('adrw2').textContent=adr;
+  uRender();
+  const rw=S.rewards||{};
+  // tasks (all under Social)
+  $('tasks').innerHTML=TASKS.map(([id,name])=>{
+    const done=S.tasks&&S.tasks[id], yt=id[0]==='y', ready=S.proof&&S.proof.task===id;
+    const label=done?'Done':ready?'Claim':opened[id]?(yt?'Submit':'Check'):'Start';
+    const icon=yt?'<svg viewBox="0 0 24 24"><path d="'+YT+'"/></svg>':'<svg viewBox="0 0 24 24"><path d="'+TG+'"/></svg>';
+    return '<div class="task"><div class="ti'+(yt?' yt':'')+'">'+icon+'</div><div class="tm"><b>'+name+'</b><small>'+(yt?'Subscribe, submit and claim':'Join and check')+'</small><span class="reward"><span class="bnbcoin xs">'+BL+'</span> 0.000004266758 BNB</span></div><button data-task="'+id+'"'+(done?' disabled':'')+' class="'+(done?'':'b-green')+'">'+label+'</button></div>'
+  }).join('');
+  const doneN=TASKS.filter(t=>S.tasks&&S.tasks[t[0]]).length;
+  const pct=Math.round(doneN/TASKS.length*100);
+  $('ring').style.setProperty('--pct',pct+'%');
+  $('ring').textContent=doneN+'/'+TASKS.length;
+  $('barfill').style.setProperty('--pct',pct+'%');
+  renderRefStats();
+  $('hist').innerHTML=(S.withdrawals||[]).map(w=>'<div class="hrow"><span>'+new Date(w.date).toLocaleDateString()+' · '+fmt(w.amount)+' $BNB</span>'+badge(w.status)+'</div>').join('')||'<p>No withdrawals yet.</p>';
+  $('badge-earn').textContent=TASKS.filter(t=>!(S.tasks&&S.tasks[t[0]])).length||'';
+  timer();
+}
+
+async function run(fn){if(busy||!S)return;busy=true;try{await fn()}finally{busy=false;render()}}
+const fail=r=>{if(!r.ok)toast(r.error||'Something went wrong');return !r.ok};
+
+/* Daily bonus: same button on Home and in the Daily tab */
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.dailybtn'))return;
+  run(async()=>{if(fail(await api('/api/daily/claim')))return;toast('Daily gift claimed!')});
+});
+
+/* ===== Unlimited ads (Ads tab) ===== */
+let adIdx=-1,uCount=6;
+const adCard=(title,reward,hint,btn)=>'<div class="adcard"><div class="art">🎬</div><div class="info"><b>'+title+'</b><em>+'+reward+' '+BL+' $BNB</em><small>'+hint+'</small></div>'+btn+'</div>';
+const btn=(i,cls,text,off)=>'<button class="'+cls+'" data-i="'+i+'"'+(off?' disabled':'')+'>'+text+'</button>';
+function uRender(){
+  const rw=fmt((S&&S.ads&&S.ads.reward)||2e5), w=S?watched():0;
+  $('ulist').innerHTML=Array.from({length:uCount},(_,i)=>{
+    const mine=i===adIdx, off=(busy||adToken)&&!mine;
+    const text=off?'Locked':mine&&adToken?'Claim':mine&&busy?'Wait…':'Open ›';
+    const hint=off?'Finish the current ad first.':mine&&adToken?'Ad watched ✓ Tap Claim.':'Watch the full ad, then claim.';
+    return adCard('Watch Ad #'+(w+i+1),rw,hint,btn(i,mine&&adToken?'b-yel':'b-green',text,off||(mine&&busy)))}).join('');
+}
+$('ulist').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;adIdx=+b.dataset.i;unlimited()};
+addEventListener('scroll',()=>{if($('earn').classList.contains('on')&&$('cats').dataset.cur==='ads'&&innerHeight+scrollY>document.documentElement.scrollHeight-600){uCount+=4;uRender()}},{passive:true});
+const unlimited=()=>run(async()=>{
+  uRender();
+  if(adToken){const r=await api('/api/ad/claim',{token:adToken});
+    if(fail(r)){if(/expired|invalid|full ad|too early/i.test(r.error))adToken=null;return}
+    adToken=null;return toast('Reward claimed!')}
+  if(!adsgram)return toast('Ad is not ready. Try again shortly.');
+  const st=await api('/api/ad/start');if(fail(st))return;
+  // Reward only if the ad is completed after at least 15 seconds, without leaving early
+  const t0=Date.now();let leftEarly=false,done=true;
+  const onHide=()=>{if(document.hidden&&Date.now()-t0<15000)leftEarly=true};
+  document.addEventListener('visibilitychange',onHide);
+  try{await adsgram.show()}catch(e){done=false}
+  document.removeEventListener('visibilitychange',onHide);
+  if(!done||leftEarly||Date.now()-t0<15000){adIdx=-1;return toast('Ad not completed. Tap Open and watch the full ad.')}
+  adToken=st.token;toast('Ad watched. Tap Claim reward.');
+});
+
+/* ===== Popup ads (interstitial) ===== */
+let tapCount=0, lastInter=0, interBusy=false, openShown=false;
+async function showPopup(force){
+  if(!inter||interBusy||blocked||!S||!S.isVerified||busy)return;
+  if(!force){tapCount++;if(tapCount%INTER_EVERY!==0)return}
+  if(Date.now()-lastInter<INTER_COOLDOWN)return;
+  interBusy=true;
+  try{await inter.show();lastInter=Date.now()}catch(e){}
+  interBusy=false;
+}
+addEventListener('click',e=>{if(e.target.closest('button,[data-tab],[data-go],[data-link],[data-adsbtn]'))showPopup(false)});
+
+/* ===== Tasks ===== */
+$('tasks').onclick=e=>{
+  const id=e.target.dataset.task;if(!id)return;
+  const t=TASKS.find(x=>x[0]===id), link=t[2], yt=id[0]==='y', ready=S&&S.proof&&S.proof.task===id;
+  if(!ready&&!opened[id]){open_(link);opened[id]=true;return render()}
+  run(async()=>{
+    const r=await api(ready?'/api/yt/claim':yt?'/api/yt/submit':'/api/task',{taskId:id});
+    if(fail(r))return;
+    opened[id]=false;toast(yt&&!ready?'Submitted. Now tap Claim.':'Reward claimed!');
+  });
+};
+function selectCat(cat){
+  $('cats').dataset.cur=cat;
+  document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x.dataset.cat===cat));
+  document.querySelectorAll('.tpanel').forEach(p=>p.classList.toggle('on',p.dataset.panel===cat));
+  if(cat==='ads')uRender();
+}
+$('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b)selectCat(b.dataset.cat)};
+$('cats').dataset.cur='social';
+
+/* ===== Withdraw ===== */
+function confirmWd(amount,address){
+  return new Promise(res=>{
+    $('m-addr').textContent=address;
+    $('m-amt').textContent=fmt(amount)+' $BNB';
+    const mo=$('mo');mo.hidden=false;
+    const done=v=>{mo.hidden=true;$('m-ok').onclick=null;$('m-no').onclick=null;res(v)};
+    $('m-ok').onclick=()=>done(true);
+    $('m-no').onclick=()=>done(false);
+  });
+}
+$('max').onclick=()=>{
+  if(!S)return toast('Please wait, loading your balance…');
+  const b=Math.floor(+S.balance||0);
+  if(b<=0)return toast('Your balance is 0');
+  $('amt').value=b;
+};
+$('wd').onclick=()=>run(async()=>{
+  if(!S)return toast('Open the app from the bot to withdraw');
+  const q=rules(),amount=+$('amt').value,address=$('addr').value.trim();
+  if(amount<q.min)return toast('Minimum withdraw is '+fmt(q.min)+' $BNB');
+  if(amount>S.balance)return toast('Insufficient balance. You have '+fmt(S.balance)+' $BNB');
+  if(!/^0x[a-fA-F0-9]{40}$/.test(address))return toast('Invalid wallet address');
+  if(!(await confirmWd(amount,address)))return;
+  if(fail(await api('/api/withdraw',{amount,address})))return;
+  $('amt').value='';toast('Withdrawal is processing');
+});
+$('proof').onclick=()=>open_(PROOF_URL);
+
+/* ===== Friends ===== */
+$('link').value='https://t.me/'+BOT+'?start='+(user?user.id:'');
+$('copy').onclick=async()=>{
+  const v=$('link').value;let ok=false;
+  try{await navigator.clipboard.writeText(v);ok=true}catch(e){
+    const a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();
+    try{ok=document.execCommand('copy')}catch(x){}a.remove()}
+  if(ok)return toast('Referral link copied ✅');
+  prompt('Copy your link:',v);
+};
+$('share').onclick=()=>open_('https://t.me/share/url?url='+encodeURIComponent($('link').value));
+$('channels').onclick=e=>{const b=e.target.closest('[data-link]');if(b){e.preventDefault();open_(b.dataset.link)}};
+$('verify').onclick=async()=>{const r=await api('/api/verify');if(!blocked&&!fail(r)&&S&&S.isVerified)unlock()};
+
+/* ===== Navigation ===== */
+function go(id){
+  document.querySelectorAll('nav .ni').forEach(x=>x.classList.toggle('on',x.dataset.tab===id));
+  document.querySelectorAll('nav .mid').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id===id));
+  scrollTo(0,0);
+}
+// Ads button (center), Watch Ads card and "Earn more" open the Tasks section on the Ads tab
+function openAds(){
+  go('earn');
+  selectCat('ads');
+  document.getElementById('midbtn').classList.add('on');
+}
+addEventListener('click',e=>{
+  if(e.target.closest('[data-adsbtn],[data-go="ads"]')){openAds();return}
+  const b=e.target.closest('[data-tab],[data-go]');if(b)go(b.dataset.tab||b.dataset.go);
+});
+
+/* ===================================================================
+   3D press feel: buttons sink on press, tilt toward finger, tap glow
+   =================================================================== */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tilt(el,e,max){
+  const r=el.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  el.style.setProperty('--ry',(x*max*2).toFixed(2)+'deg');
+  el.style.setProperty('--rx',(-y*max*2).toFixed(2)+'deg');
+}
+function untilt(el){el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')}
+if(!reduce){
+  addEventListener('pointermove',e=>{
+    const b=e.target.closest('button');
+    if(b&&!b.disabled)tilt(b,e,6);
+  },{passive:true});
+  addEventListener('pointerout',e=>{
+    const el=e.target.closest&&e.target.closest('button');
+    if(el&&!el.contains(e.relatedTarget))untilt(el);
+  },{passive:true});
+}
+addEventListener('pointerdown',e=>{
+  const b=e.target.closest('button');
+  if(b&&!b.disabled){
+    b.classList.add('pressed');
+    const up=()=>{b.classList.remove('pressed');removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+    addEventListener('pointerup',up);addEventListener('pointercancel',up);
+    const r=b.getBoundingClientRect(),f=document.createElement('div');
+    f.className='fx';f.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
+    document.body.append(f);setTimeout(()=>f.remove(),450);
+    tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred('medium');
+  }
+});
+addEventListener('scroll',()=>document.querySelectorAll('.fx').forEach(f=>f.remove()),{passive:true});
+setInterval(timer,1000);
+
+/* ===== Startup: stays locked until the server confirms verification ===== */
+/* Preview switch: true = open in any browser with demo data (no bot lock).
+   Set to false later, when bot security is turned on. */
+const PREVIEW_WITHOUT_BOT=false;
+const DEMO={serverTime:Date.now(),balance:500,isVerified:true,
+  rewards:{daily:500000,task:5e6,ref:7e6},ads:{reward:200000,watched:4},
+  daily:{lastClaim:0},rules:{minWithdraw:6e7},
+  referrals:[{id:'9019620402',bonus:7e6},{id:'7761193308',bonus:7e6}],
+  refStats:{total:2},tasks:{},proof:null,
+  withdrawals:[{date:Date.now(),amount:6e7,status:'PAID'}]};
+(async()=>{
+  // Preview (no bot): open straight away with demo data, no waiting
+  if(!INIT && PREVIEW_WITHOUT_BOT){
+    unlock(); set(DEMO);
+    toast('Preview mode: demo data. Live data opens from the bot.');
+    findApi(); identify();
+    return;
+  }
+  await Promise.all([findApi(),identify()]);
+  if(!INIT){ showLock('Open this app from the bot (Open button) to continue.', false); return; }
+  const r=await api('/api/me');
+  if(blocked) return;
+  if(!S){ showLock(r.error||'Could not load your data. Please reopen from the bot.', false); return; }
+  if(S.isVerified) unlock(); else gate();
+})();
+</script>
+<style>
+.lg2{width:1em;height:1em;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-.12em;flex:none}
+.bnbcoin .lg2{width:100%;height:100%}
+.bnbcoin{background:none;overflow:hidden}
+nav .mid .wand .lg2{width:52px;height:52px}
+#bal{font-size:30px;word-break:break-all}
+#wbal{font-size:26px;word-break:break-all}
+#cp{font-size:12px}
+.greet b{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<script>
+(function(){
+const LOGO='https://i.ibb.co/jvwDB3cV/8bb98b0e9ddf0b1b4df2ed34a8b916e4.jpg';
+const IMG='<img class="lg2" src="'+LOGO+'" alt="BNB">';
+const R={daily:0.000000047361,task:0.000004266758,ref:0.000004266758,ad:0.000000094722,min:0.000028416606};
+const bnb=n=>(+n||0).toFixed(12);
+const units=n=>Math.round((+n||0)*1e12);
+const logos=()=>document.querySelectorAll('svg.bl').forEach(s=>s.outerHTML=IMG);
+
+/* Home: remove the Rewards card */
+const row=document.querySelector('#home .rwrow');
+if(row)row.closest('.card').remove();
+
+renderStreak=function(claimed){
+  return [1,2,3,4,5,6,7].map(d=>'<div class="dayc '+(d===1?(claimed?'done':'now'):'')+'"><div class="ic"><span class="bnbcoin sm">'+IMG+'</span></div><small>'+(d===1?'Today':'Day '+d)+'</small></div>').join('');
+};
+
+uRender=function(){
+  const w=S?watched():0;
+  $('ulist').innerHTML=Array.from({length:uCount},(_,i)=>{
+    const mine=i===adIdx, off=(busy||adToken)&&!mine;
+    const text=off?'Locked':mine&&adToken?'Claim':mine&&busy?'Wait…':'Open ›';
+    const hint=off?'Finish the current ad first.':mine&&adToken?'Ad watched ✓ Tap Claim.':'Watch the full ad, then claim.';
+    return adCard('Watch Ad #'+(w+i+1),bnb(R.ad),hint,btn(i,mine&&adToken?'b-yel':'b-green',text,off||(mine&&busy)));
+  }).join('');
+  logos();
+};
+
+const oldRender=render;
+render=function(){
+  if(!S)return;
+  oldRender();
+  const name=user&&user.username?'@'+user.username:(user&&user.first_name)||'Player';
+  $('hname').textContent=name;
+  $('avatar').textContent=name.replace('@','').slice(0,2).toUpperCase();
+  $('bal').textContent=$('wbal').textContent=bnb(S.balance)+' BNB';
+  $('cp').textContent=bnb(S.balance);
+  $('adrw').textContent=bnb(R.ad);
+  if($('adrw2'))$('adrw2').textContent=bnb(R.ad);
+  const list=refs().filter(r=>+r.bonus>0);
+  if(list.length)$('refs').innerHTML=list.map(r=>'<div class="hrow"><span>ID '+esc(r.id)+'</span><b style="color:#16974a">+'+bnb(R.ref)+' BNB</b></div>').join('');
+  if((S.withdrawals||[]).length)$('hist').innerHTML=S.withdrawals.map(w=>'<div class="hrow"><span>'+new Date(w.date).toLocaleDateString()+' · '+bnb(w.amount)+' BNB</span>'+badge(w.status)+'</div>').join('');
+  logos();
+};
+
+/* Withdraw in BNB decimals */
+$('amt').step='any';
+$('amt').inputMode='decimal';
+$('max').onclick=()=>{
+  if(!S||units(S.balance)<=0)return toast('Your balance is 0');
+  $('amt').value=bnb(S.balance);
+};
+$('wd').onclick=()=>run(async()=>{
+  const amount=+$('amt').value,address=$('addr').value.trim();
+  if(units(amount)<units(R.min))return toast('Minimum withdraw is '+bnb(R.min)+' BNB');
+  if(units(amount)>units(S.balance))return toast('Insufficient balance');
+  if(!/^0x[a-fA-F0-9]{40}$/.test(address))return toast('Invalid wallet address');
+  const ok=confirmWd(amount,address);
+  $('m-amt').textContent=bnb(amount)+' BNB';
+  if(!(await ok))return;
+  if(fail(await api('/api/withdraw',{amount,address})))return;
+  $('amt').value='';toast('Withdrawal is processing');
+});
+
+/* Preview demo data in BNB */
+if(S&&S===DEMO){
+  S.balance=0;S.withdrawals=[];
+  S.referrals.forEach(r=>r.bonus=R.ref);
+}
+render();
+logos();
+})();
+</script>
+</body>
+</html>
+<style>
+.bnbcoin{background:url("https://i.ibb.co/jvwDB3cV/8bb98b0e9ddf0b1b4df2ed34a8b916e4.jpg") center/cover no-repeat !important}
+.bnbcoin>*{display:none !important}
+.greet b{max-width:170px !important;font-size:16px !important}
+</style>
+<script>
+(function(){
+  function showId(){
+    document.getElementById('hname').textContent = user ? 'ID ' + user.id : 'ID: -';
+    document.getElementById('avatar').textContent = 'ID';
+  }
+  var before = render;
+  render = function(){ before(); showId(); };
+  showId();
+})();
+</script>
+<!-- BNB security add-on: paste at the very END of index.html -->
+<style>
+#channels .jrow a.done{background:#2fd46b;color:#fff;box-shadow:0 4px 0 #16974a}
+</style>
+<script>
+(function(){
+  const LINKS={
+    ch1:'https://t.me/updatechanneluta',
+    yt:'https://youtube.com/@cryptotech2.1?si=IBw6UMzn5TIhIK7w',
+    ch3:'https://t.me/freeappsairdrops'
+  };
+  const NAMES={ch1:'Join Channel 1',yt:'Subscribe YouTube',ch3:'Join Channel 3'};
+  const uid=user?String(user.id):'';
+  const YT_KEY='bnb_yt_'+uid;
+  const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  let ytOk=read(YT_KEY)==='1', ytAt=0;
+
+  /* Gate rows */
+  const box=$('channels'), verify=$('verify');
+  box.querySelectorAll('.jrow').forEach(r=>r.remove());
+  Object.keys(LINKS).forEach(k=>{
+    const row=document.createElement('div');
+    row.className='jrow';
+    row.innerHTML='<b>'+NAMES[k]+'</b><a href="#" data-k="'+k+'">Join</a>';
+    box.insertBefore(row,verify);
+  });
+  const mark=(k,ok)=>{
+    const a=box.querySelector('[data-k="'+k+'"]');
+    a.textContent=ok?'✓ Joined':'Join';
+    a.classList.toggle('done',ok);
+  };
+  mark('yt',ytOk);
+
+  box.onclick=e=>{
+    const a=e.target.closest('[data-k]');if(!a)return;
+    e.preventDefault();
+    if(a.dataset.k==='yt'&&!ytOk)ytAt=Date.now();
+    open_(LINKS[a.dataset.k]);
+  };
+  /* YouTube cannot be checked by a bot: tick after 10 seconds on the link */
+  const back=()=>{
+    if(!ytAt||document.hidden||Date.now()-ytAt<10000)return;
+    ytOk=true;ytAt=0;save(YT_KEY,'1');mark('yt',true);
+  };
+  document.addEventListener('visibilitychange',back);
+  addEventListener('focus',back);
+  if(tg&&tg.onEvent)tg.onEvent('activated',back);
+
+  /* Stay locked until everything is done */
+  const openApp=unlock;
+  gate=function(){if(!blocked)showLock('Complete all 3 steps to open the app.',true)};
+  unlock=function(){
+    if(!INIT||blocked)return;
+    if(!ytOk)return gate();
+    mark('ch1',true);mark('ch3',true);
+    openApp();
+  };
+  verify.onclick=async()=>{
+    back();
+    verify.disabled=true;
+    const r=await api('/api/verify');
+    verify.disabled=false;
+    if(blocked)return;
+    if(r.joined){mark('ch1',!!r.joined.ch1);mark('ch3',!!r.joined.ch3)}
+    if(!r.ok||!S||!S.isVerified)return toast(r.error||'Join both channels first');
+    mark('ch1',true);mark('ch3',true);
+    if(!ytOk)return toast('Subscribe on YouTube first');
+    unlock();
+  };
+
+  /* Real links in tasks and payout proof */
+  const setTask=(id,name,url)=>{const t=TASKS.find(x=>x[0]===id);if(t){t[1]=name;t[2]=url}};
+  setTask('tg2','Join Channel 3',LINKS.ch3);
+  setTask('tg3','Join Channel 1',LINKS.ch1);
+  setTask('yt1','Subscribe YouTube',LINKS.yt);
+  $('proof').onclick=()=>open_(LINKS.ch3);
+  render();
+
+  /* No demo access outside Telegram */
+  if(!INIT){showLock('Open this app from the bot to continue.',false);return}
+
+  /* One account per device (first layer; the server must enforce it too) */
+  const cookie=(document.cookie.match(/(?:^|; )bnb_owner=(\d+)/)||[])[1];
+  const owner=read('bnb_owner')||cookie;
+  if(uid&&owner&&owner!==uid)return block();
+  if(uid){
+    save('bnb_owner',uid);
+    try{document.cookie='bnb_owner='+uid+';max-age=63072000;path=/;SameSite=Lax;Secure'}catch(e){}
+  }
+})();
+</script>
